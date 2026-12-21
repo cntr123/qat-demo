@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>QAT Detailing</title>
+  <meta name="description" content="PPF, keramika, polirovka, tonirovka və salon təmizliyi. Qiyməti WhatsApp-da soruşun.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QAT Detailing">
+  <meta property="og:title" content="QAT Detailing">
+  <meta property="og:description" content="PPF, keramika, polirovka, tonirovka və salon təmizliyi. Qiyməti WhatsApp-da soruşun.">
+  <meta property="og:url" content="https://cntr123.github.io/qat-demo/">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1485291571150-772bcfc10da5?w=1200&amp;h=630&amp;fit=crop&amp;q=75&amp;fm=jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#050606">
+  <!-- ◆ REPLACE the lines above for a real client. WhatsApp, Instagram and Google read them
+       directly, so they cannot come from config.js. The two addresses must be complete links. -->
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script src="config.js" defer></script>
+  <script src="js/core.js" defer></script>
+  <script src="js/whatsapp.js" defer></script>
+  <script src="js/render.js" defer></script>
+  <script src="js/quoter.js" defer></script>
+  <script src="js/booking.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- Texts come from config.js. data-t="nav.about" means: text > nav > about. -->
+
+  <a class="skip-link" href="#main" data-t="nav.skip"></a>
+
+  <header class="header" id="header">
+    <p class="demo-bar" data-demo-only data-t="demoBar"></p>
+    <div class="header__bar">
+      <a class="wordmark" href="#top" data-wordmark data-t-label="nav.home"></a>
+
+      <nav class="header__nav" data-nav data-t-label="nav.label"></nav>
+
+      <div class="header__tools">
+        <div class="languages" role="group" data-languages data-t-label="nav.language"></div>
+        <a class="button button--small header__cta" href="#booking" data-t="nav.book"></a>
+        <button class="menu-button" type="button" id="menu-button" aria-expanded="false" aria-controls="menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" hidden>
+    <nav class="menu__nav" data-nav data-t-label="nav.label"></nav>
+    <div class="menu__foot">
+      <a class="button button--light" href="#booking" data-t="nav.book"></a>
+      <p data-address></p>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero__text">
+        <h1 class="hero__title" data-t="hero.title"></h1>
+        <p class="hero__lead" data-t="hero.text"></p>
+      </div>
+      <div class="hero__car" data-image="hero" data-car></div>
+      <div class="hero__panel">
+        <div class="hero__choices" role="group" data-choices data-t-label="hero.pick"></div>
+        <div class="hero__quote">
+          <p class="hero__price" data-quote-price aria-live="polite"></p>
+          <a class="button button--light" href="#booking" data-quote-link data-t="nav.book"></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="services__head">
+        <h2 data-t="services.title"></h2>
+        <p data-t="services.note"></p>
+      </div>
+      <div class="services__body">
+        <div class="services__tabs" role="tablist" data-service-tabs data-t-label="services.categories"></div>
+        <div class="services__panels" data-service-panels></div>
+      </div>
+    </section>
+
+    <section class="booking" id="booking">
+      <div class="booking__intro">
+        <h2 data-t="booking.title"></h2>
+        <p class="booking__lead" data-t="booking.lead"></p>
+        <p class="booking__notice" data-t="booking.notice"></p>
+        <a class="text-link" data-whatsapp data-t="booking.direct"></a>
+      </div>
+
+      <form class="form" id="booking-form" novalidate>
+        <p class="form__required" data-t="booking.required"></p>
+
+        <div class="field field--wide">
+          <label for="f-car"><span data-t="booking.car"></span> <span aria-hidden="true">*</span></label>
+          <input id="f-car" name="car" type="text" autocomplete="off" maxlength="60" required aria-describedby="e-car" data-t-placeholder="booking.carPh">
+          <p class="field__error" id="e-car"></p>
+        </div>
+
+        <div class="field field--wide">
+          <label for="f-service"><span data-t="booking.service"></span> <span aria-hidden="true">*</span></label>
+          <select id="f-service" name="service" required aria-describedby="e-service"></select>
+          <p class="field__error" id="e-service"></p>
+        </div>
+
+        <div class="field field--wide">
+          <label for="f-message" data-t="booking.message"></label>
+          <textarea id="f-message" name="message" rows="2" maxlength="500" data-t-placeholder="booking.messagePh"></textarea>
+        </div>
+
+        <div class="form__submit">
+          <button class="button" type="submit" data-t="booking.submit"></button>
+          <div class="form__result" id="form-result" role="status"></div>
+        </div>
+      </form>
+    </section>
+
+    <section class="approach" id="approach">
+      <div class="approach__text">
+        <h2 data-t="approach.title"></h2>
+        <ol class="approach__steps" data-approach-steps></ol>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+      <div class="gallery__head">
+        <h2 data-t="gallery.title"></h2>
+        <p data-demo-only data-t="gallery.demoNote"></p>
+      </div>
+      <ul class="gallery__grid" data-gallery></ul>
+    </section>
+
+    <section class="visit" id="contact">
+      <div class="visit__place">
+        <h2 data-t="visit.title"></h2>
+        <address class="visit__address">
+          <p class="visit__street" data-address></p>
+          <p class="visit__note" data-address-note></p>
+        </address>
+        <a class="text-link" data-map target="_blank" rel="noopener" data-t="visit.map"></a>
+        <dl class="visit__contacts" data-contacts></dl>
+      </div>
+      <div class="visit__hours">
+        <div class="visit__hours-head">
+          <h3 data-t="visit.hours"></h3>
+          <p class="status" data-open-status></p>
+        </div>
+        <table class="hours">
+          <caption class="visually-hidden" data-t="visit.hours"></caption>
+          <tbody data-hours></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer">
+    <p class="footer__wordmark" data-wordmark-text aria-hidden="true"></p>
+    <div class="footer__columns">
+      <div>
+        <h2 data-t="footer.pages"></h2>
+        <nav class="footer__nav" data-nav data-t-label="footer.pages"></nav>
+      </div>
+      <div>
+        <h2 data-t="nav.contact"></h2>
+        <div data-footer-contact></div>
+      </div>
+      <div>
+        <h2 data-t="visit.hours"></h2>
+        <dl class="footer__hours" data-footer-hours></dl>
+      </div>
+      <div data-footer-social-block>
+        <h2 data-t="visit.social"></h2>
+        <div data-social></div>
+      </div>
+    </div>
+    <div class="footer__end">
+      <p data-copyright></p>
+      <p data-demo-only data-t="footer.demoNote"></p>
+    </div>
+  </footer>
+
+  <a class="float is-hidden" id="float" data-whatsapp data-t-label="whatsapp.float">
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <dialog class="lightbox" id="lightbox" data-t-label="gallery.dialog">
+    <button class="lightbox__button lightbox__close" type="button" data-close data-t="gallery.close"></button>
+    <div class="lightbox__stage" id="lightbox-stage"></div>
+    <div class="lightbox__bar">
+      <button class="lightbox__button" type="button" id="lightbox-prev" data-t-label="gallery.previous"><span aria-hidden="true">←</span></button>
+      <p id="lightbox-caption" aria-live="polite"></p>
+      <button class="lightbox__button" type="button" id="lightbox-next" data-t-label="gallery.next"><span aria-hidden="true">→</span></button>
+    </div>
+  </dialog>
+
+  <dialog class="demo" id="demo" aria-labelledby="demo-title">
+    <h2 id="demo-title" data-t="demo.title"></h2>
+    <p class="demo__message" id="demo-message"></p>
+    <form class="demo__try" id="demo-form" novalidate>
+      <p data-t="demo.text"></p>
+      <div class="field">
+        <label for="demo-number" data-t="demo.number"></label>
+        <input id="demo-number" name="number" type="tel" inputmode="tel" autocomplete="off" maxlength="24" placeholder="050 000 00 00" aria-describedby="e-number">
+        <p class="field__error" id="e-number" role="status"></p>
+      </div>
+      <button class="button" type="submit" data-t="demo.send"></button>
+      <button class="text-link" type="button" data-close data-t="demo.close"></button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <noscript>
+    <p class="noscript">Saytın işləməsi üçün JavaScript lazımdır. · Для работы сайта нужен JavaScript. · This site needs JavaScript.</p>
+  </noscript>
+</body>
+</html>
